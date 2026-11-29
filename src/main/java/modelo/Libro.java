@@ -8,8 +8,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Yirlani
- * Melissa Acuña C10057
+ * @author Yirlani Melissa Acuña C10057
  */
 public class Libro {
 
@@ -59,5 +58,16 @@ public class Libro {
     public ArrayList<Pagina> getPaginas() {
         return new ArrayList<>(paginas);
     }
-    
+
+    //busqueda del tema
+    public int buscarIndicePaginaPorTema(String tema, int desdeIndice) {
+        for (int i = desdeIndice; i < paginas.size(); i++) {
+            Pagina p = paginas.get(i);
+            if (p.getTema().equalsIgnoreCase(tema)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
 }

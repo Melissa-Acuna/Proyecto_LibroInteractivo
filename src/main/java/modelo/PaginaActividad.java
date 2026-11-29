@@ -11,8 +11,8 @@ package modelo;
  */
 public class PaginaActividad extends Pagina {
 
-    public PaginaActividad(String titulo, int numeroPagina, String contenido) {
-        super(titulo, numeroPagina, contenido);
+    public PaginaActividad(String tema,String titulo, int numeroPagina, String contenido) {
+        super(tema, titulo, numeroPagina, contenido);
     }
 
     @Override
