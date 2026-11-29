@@ -77,18 +77,18 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 610, -1, -1));
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 460, -1, -1));
 
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnNext.png"))); // NOI18N
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 660, -1, -1));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 470, -1, -1));
 
         btnRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBack.png"))); // NOI18N
         btnRegresar.setBorderPainted(false);
         btnRegresar.setContentAreaFilled(false);
-        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 660, -1, -1));
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 470, -1, -1));
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
@@ -109,7 +109,7 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
 
         lblRecurso1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRecurso1.setForeground(new java.awt.Color(51, 0, 0));
-        pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 240, 330, 330));
+        pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 170, 310, 260));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));
@@ -124,7 +124,7 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();

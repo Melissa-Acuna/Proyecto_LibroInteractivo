@@ -46,9 +46,7 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
         btnSiguiente = new javax.swing.JButton();
         lblTitulo = new javax.swing.JLabel();
         txtContenido = new javax.swing.JTextArea();
-        lblPurple = new javax.swing.JLabel();
-        lblOrange = new javax.swing.JLabel();
-        lblGreen = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -59,19 +57,19 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
         btnRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBack.png"))); // NOI18N
         btnRegresar.setBorderPainted(false);
         btnRegresar.setContentAreaFilled(false);
-        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBackMenu.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, -1, -1));
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 450, -1, -1));
 
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnNext.png"))); // NOI18N
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 670, -1, -1));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 460, -1, -1));
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI Semibold", 1, 36)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
@@ -87,23 +85,8 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
         txtContenido.setOpaque(false);
         pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 140, -1, -1));
 
-        lblPurple.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblPurple.setForeground(new java.awt.Color(51, 0, 51));
-        lblPurple.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblPurple.png"))); // NOI18N
-        lblPurple.setText(" BLUE and RED make PURPLE");
-        pnlBack.add(lblPurple, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 210, -1, -1));
-
-        lblOrange.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblOrange.setForeground(new java.awt.Color(0, 0, 0));
-        lblOrange.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblOrange.png"))); // NOI18N
-        lblOrange.setText("Red and YELLOW make ORANGE");
-        pnlBack.add(lblOrange, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 330, -1, -1));
-
-        lblGreen.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblGreen.setForeground(new java.awt.Color(51, 51, 0));
-        lblGreen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblGreen.png"))); // NOI18N
-        lblGreen.setText("BLUE and YELLOW make GREEN");
-        pnlBack.add(lblGreen, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 460, -1, -1));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/colores2.png"))); // NOI18N
+        pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 230, -1, -1));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background1.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));
@@ -118,7 +101,7 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 763, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -141,10 +124,8 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
     private javax.swing.JButton btnRegresar;
     private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblBackground;
-    private javax.swing.JLabel lblGreen;
-    private javax.swing.JLabel lblOrange;
-    private javax.swing.JLabel lblPurple;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextArea txtContenido;
