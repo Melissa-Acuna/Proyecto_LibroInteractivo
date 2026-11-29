@@ -6,6 +6,7 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
 import modelo.Libro;
 import vista.GUI_ActividadColores;
 import vista.GUI_Menu;
@@ -20,6 +21,8 @@ import vista.GUI_Resultados;
 public class ControladorColores implements ActionListener {
 
     private Libro modelo;
+    private TemporizadorActividad temporizador;
+    private static final int TIEMPO_INICIAL = 120;
 
     //contadores de respuestas
     private int respuestasCorrectas = 0;
@@ -29,7 +32,6 @@ public class ControladorColores implements ActionListener {
     private boolean pregunta1Respondida = false;
     private boolean pregunta2Respondida = false;
     private boolean pregunta3Respondida = false;
-    
 
     // Vistas
     private GUI_Menu vistaMenu;
@@ -49,7 +51,7 @@ public class ControladorColores implements ActionListener {
         vistaSecundarios.addButtonListener(this);
         actividadColores.addButtonListener(this);
         resultados.addButtonListener(this);
-
+        temporizador = new TemporizadorActividad(TIEMPO_INICIAL);
         actividadColores.habilitarSiguiente(false);
     }
 
@@ -70,12 +72,37 @@ public class ControladorColores implements ActionListener {
                 vistaSecundarios.setVisible(false);
                 actividadColores.setLocationRelativeTo(null);
                 actividadColores.setVisible(true);
+
+                temporizador.reiniciar(TIEMPO_INICIAL);
+
+                temporizador.iniciar(ev -> {
+
+                    int segundos = temporizador.getSegundosRestantes();
+
+                    actividadColores.setTitle(
+                            "Colors Activity - Time: " + segundos + " seconds"
+                    );
+
+                    if (segundos <= 0) {
+
+                        temporizador.detener();
+
+                        JOptionPane.showMessageDialog(
+                                actividadColores,
+                                "Time is over! The game will close.",
+                                "Time Over",
+                                JOptionPane.WARNING_MESSAGE
+                        );
+
+                        System.exit(0);
+                    }
+                });
                 break;
 
-                //lo modifiqué para que agregara los resultados de la actividad
+            //lo modifiqué para que agregara los resultados de la actividad
             case "RESULTADOS":
+                temporizador.detener();
                 resultados.mostrarResultados(respuestasCorrectas, respuestasIncorrectas);
-
                 actividadColores.setVisible(false);
                 resultados.setLocationRelativeTo(null);
                 resultados.setVisible(true);
@@ -96,6 +123,7 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "REGRESAR_ACTIVIDAD":
+                temporizador.detener();
                 actividadColores.setVisible(false);
                 vistaSecundarios.setVisible(true);
                 break;
