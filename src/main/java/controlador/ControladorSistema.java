@@ -26,14 +26,17 @@ public class ControladorSistema implements ActionListener {
 
     private ArrayList<Integer> indiceTemas;
     private int posicion;
+    private String temaActual;
 
     private Libro modelo;
     private ControladorColores controladorColores;
 
-    // Vista
+    // Vistas
     private GUI_Menu vista;
     private GUI_Portada portada;
     private GUI_InfoLibro vistaLibro;
+    private GUI_ActividadColores vistaActividad;
+    private GUI_Resultados vistaResultados;
 
     public ControladorSistema() {
 
@@ -41,14 +44,27 @@ public class ControladorSistema implements ActionListener {
         vista = new GUI_Menu();
         portada = new GUI_Portada();
         vistaLibro = new GUI_InfoLibro();
+
+        vistaActividad = new GUI_ActividadColores();
+        vistaResultados = new GUI_Resultados();
+
         indiceTemas = new ArrayList<>();
         posicion = 0;
+        temaActual = "";
 
         prepararLibro();
 
         vista.addMenuListener(this);
         portada.addButtonListener(this);
         vistaLibro.addButtonListener(this);
+
+        controladorColores = new ControladorColores(
+                modelo,
+                vista,
+                vistaActividad,
+                vistaResultados,
+                vistaLibro
+        );
     }
 
     @Override
@@ -66,7 +82,6 @@ public class ControladorSistema implements ActionListener {
 
             case "COLORES":
                 abrirTema("COLORS");
-                abrirColores();
                 break;
 
             case "FAMILIA":
@@ -74,11 +89,14 @@ public class ControladorSistema implements ActionListener {
                 break;
 
             case "COMIDA":
-
+                JOptionPane.showMessageDialog(
+                        vista,
+                        "The food chapter is not available yet."
+                );
                 break;
 
             case "SIGUIENTE":
-                avanzar();
+                continuar();
                 break;
 
             case "REGRESAR":
@@ -90,6 +108,7 @@ public class ControladorSistema implements ActionListener {
                 vista.setLocationRelativeTo(null);
                 vista.setVisible(true);
                 break;
+
             case "SALIR":
                 System.exit(0);
                 break;
@@ -102,73 +121,125 @@ public class ControladorSistema implements ActionListener {
         portada.setVisible(true);
     }
 
+    // Busca y abre las páginas de un capítulo
     private void abrirTema(String tema) {
+
         indiceTemas.clear();
+
         int indice = modelo.buscarIndicePaginaPorTema(tema, 0);
 
         while (indice != -1) {
             indiceTemas.add(indice);
-            indice = modelo.buscarIndicePaginaPorTema(tema, indice + 1);
+
+            indice = modelo.buscarIndicePaginaPorTema(
+                    tema,
+                    indice + 1
+            );
         }
 
         if (indiceTemas.isEmpty()) {
+
             JOptionPane.showMessageDialog(
                     vista,
-                    "No hay páginas registradas para el tema "
+                    "There are no pages registered for this chapter."
             );
+
             return;
         }
 
+        temaActual = tema;
         posicion = 0;
+
         vista.setVisible(false);
+
         vistaLibro.setLocationRelativeTo(null);
         vistaLibro.setVisible(true);
+
         mostrarPaginaActual();
     }
 
+    // Decide si debe avanzar de página o abrir una actividad
+    private void continuar() {
+
+        if (indiceTemas.isEmpty()) {
+            return;
+        }
+
+        int indiceReal = indiceTemas.get(posicion);
+        Pagina pagina = modelo.obtenerPagina(indiceReal);
+
+        if (pagina instanceof PaginaActividad) {
+
+            if (temaActual.equals("COLORS")) {
+                controladorColores.iniciarActividad();
+
+            } else if (temaActual.equals("FAMILY")) {
+
+                JOptionPane.showMessageDialog(
+                        vistaLibro,
+                        "The family activity is not connected yet."
+                );
+            }
+
+        } else {
+            avanzar();
+        }
+    }
+
+    // Avanza a la siguiente página
     private void avanzar() {
+
         if (posicion < indiceTemas.size() - 1) {
+
             posicion++;
             mostrarPaginaActual();
         }
     }
 
+    // Regresa a la página anterior
     private void retroceder() {
+
         if (posicion > 0) {
+
             posicion--;
             mostrarPaginaActual();
+
         } else {
+
             vistaLibro.setVisible(false);
             vista.setLocationRelativeTo(null);
             vista.setVisible(true);
         }
     }
 
+    // Muestra la página actual
     private void mostrarPaginaActual() {
+
         int indiceReal = indiceTemas.get(posicion);
+
         Pagina pagina = modelo.obtenerPagina(indiceReal);
 
         if (pagina != null) {
-            vistaLibro.mostrarPaginas(pagina.getTitulo(), pagina.mostrarContenido(), "");
-            boolean haySiguiente = posicion < indiceTemas.size() - 1;
+
+            vistaLibro.mostrarPaginas(
+                    pagina.getTitulo(),
+                    pagina.mostrarContenido(),
+                    ""
+            );
+
+            boolean haySiguiente =
+                    posicion < indiceTemas.size() - 1
+                    || pagina instanceof PaginaActividad;
+
             vistaLibro.habilitarSiguiente(haySiguiente);
         }
     }
 
-    public void abrirColores() {
-        GUI_ActividadColores vistaActividad = new GUI_ActividadColores();
-        GUI_Resultados vistaResultados = new GUI_Resultados();
-
-        controladorColores = new ControladorColores(modelo, vista, vistaActividad, vistaResultados, vistaLibro);
-
-        vista.setVisible(false);
-
-//        controladorColores.iniciar();
-    }
-
+    // Registra las páginas del libro
     private void prepararLibro() {
 
-        //colores
+        // CAPITULO: COLORS
+
         modelo.agregarPagina(new PaginaInformativa(
                 "COLORS",
                 "Primary Colors",
@@ -178,7 +249,7 @@ public class ControladorSistema implements ActionListener {
 
         modelo.agregarPagina(new PaginaInformativa(
                 "COLORS",
-                "Secundary Colors",
+                "Secondary Colors",
                 2,
                 "Mixing two primary colors makes secondary colors: Red + Yellow = Orange, Blue + Yellow = Green, Blue + Red = Purple."
         ));
@@ -190,7 +261,8 @@ public class ControladorSistema implements ActionListener {
                 "Identify which primary colors form each secondary color."
         ));
 
-        //Familia
+        // CAPITULO: FAMILY
+
         modelo.agregarPagina(new PaginaInformativa(
                 "FAMILY",
                 "Immediate Family",
@@ -213,3 +285,4 @@ public class ControladorSistema implements ActionListener {
         ));
     }
 }
+

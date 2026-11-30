@@ -39,31 +39,15 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lblIncorrectas.setText("Wrong Answers: " + incorrectas);
         lblPorcentaje.setText("Percentage: " + porcentaje + "%");
 
-        //mensaje según el resultado obtenido
         if (porcentaje == 100) {
-            lblMensaje.setText("Good Job! You have answer all perfectly.");
+            lblMensaje.setText("Excellent! All answers are correct.");
 
         } else if (porcentaje >= 60) {
-            lblMensaje.setText("Nice! Keep practicing.");
+            lblMensaje.setText("Good job! Keep practicing.");
 
         } else {
             lblMensaje.setText("You can try again.");
-        lblCorrectas.setText("Respuestas correctas: " + correctas);
-        lblIncorrectas.setText("Respuestas incorrectas: " + incorrectas);
-        lblPorcentaje.setText("Porcentaje: " + porcentaje + "%");
-
-        //mensaje según el resultado obtenido
-        if (porcentaje == 100) {
-            lblMensaje.setText("Excelente! Todas las respuestas son correctas.");
-
-        } else if (porcentaje >= 60) {
-            lblMensaje.setText("Buen trabajo! Sigue practicando.");
-
-        } else {
-            lblMensaje.setText("Puedes volver a intentarlo");
         }
-        
-    }
     }
 
     /**

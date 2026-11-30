@@ -17,6 +17,10 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
      */
     public GUI_InfoLibro() {
         initComponents();
+        
+        txtContenido.setLineWrap(true);
+        
+        txtContenido.setWrapStyleWord(true);
     }
 
     public void addButtonListener(ActionListener listener) {
