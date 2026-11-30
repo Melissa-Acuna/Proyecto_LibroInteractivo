@@ -8,12 +8,9 @@ import java.awt.event.ActionListener;
 
 /**
  *
- * @author Yirlani
- * Melissa Acuña C10057
+ * @author Yirlani Melissa Acuña C10057
  */
 public class GUI_ColoresPrimarios extends javax.swing.JFrame {
-    
-  
 
     /**
      * Creates new form GUI_ColoresPrimarios
@@ -21,7 +18,8 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
     public GUI_ColoresPrimarios() {
         initComponents();
     }
-     public void addButtonListener(ActionListener listener) {
+
+    public void addButtonListener(ActionListener listener) {
 
         btnVolverMenu.setActionCommand("VOLVER AL MENU");
         btnSiguiente.setActionCommand("SIGUIENTE");
@@ -131,7 +129,6 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSiguiente;

@@ -8,19 +8,18 @@ import java.awt.event.ActionListener;
 
 /**
  *
- * @author Yirlani
- * Melissa Acuña C10057
+ * @author Yirlani Melissa Acuña C10057
  */
 public class GUI_ColoresSecundarios extends javax.swing.JFrame {
-    
-  
+
     /**
      * Creates new form GUI_ColoresSecundarios
      */
     public GUI_ColoresSecundarios() {
         initComponents();
     }
-     public void addButtonListener(ActionListener listener) {
+
+    public void addButtonListener(ActionListener listener) {
 
         btnVolverMenu.setActionCommand("VOLVER AL MENU");
         btnRegresar.setActionCommand("REGRESAR");
@@ -125,7 +124,7 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
-     
+
     }//GEN-LAST:event_btnSiguienteActionPerformed
 
     private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
@@ -135,7 +134,6 @@ public class GUI_ColoresSecundarios extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnRegresar;
