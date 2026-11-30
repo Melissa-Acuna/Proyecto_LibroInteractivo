@@ -11,8 +11,6 @@ import javax.swing.JOptionPane;
 import modelo.Libro;
 import modelo.Pagina;
 import vista.GUI_ActividadColores;
-import vista.GUI_ColoresPrimarios;
-import vista.GUI_ColoresSecundarios;
 import vista.GUI_Menu;
 import vista.GUI_Resultados;
 import modelo.PaginaInformativa;
@@ -158,16 +156,14 @@ public class ControladorSistema implements ActionListener {
     }
 
     public void abrirColores() {
-        GUI_ColoresPrimarios vistaPrimarios = new GUI_ColoresPrimarios();
-        GUI_ColoresSecundarios vistaSecundarios = new GUI_ColoresSecundarios();
         GUI_ActividadColores vistaActividad = new GUI_ActividadColores();
         GUI_Resultados vistaResultados = new GUI_Resultados();
 
-        controladorColores = new ControladorColores(modelo, vista, vistaPrimarios, vistaSecundarios, vistaActividad, vistaResultados);
+        controladorColores = new ControladorColores(modelo, vista, vistaActividad, vistaResultados, vistaLibro);
 
         vista.setVisible(false);
 
-        controladorColores.iniciar();
+//        controladorColores.iniciar();
     }
 
     private void prepararLibro() {
