@@ -10,12 +10,12 @@ import java.awt.event.ActionListener;
  *
  * @author Yirlani Melissa Acuña C10057
  */
-public class GUI_ColoresPrimarios extends javax.swing.JFrame {
+public class GUI_InfoLibro extends javax.swing.JFrame {
 
     /**
      * Creates new form GUI_ColoresPrimarios
      */
-    public GUI_ColoresPrimarios() {
+    public GUI_InfoLibro() {
         initComponents();
     }
 
@@ -23,9 +23,31 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
 
         btnVolverMenu.setActionCommand("VOLVER AL MENU");
         btnSiguiente.setActionCommand("SIGUIENTE");
+        btnRegresar.setActionCommand("REGRESAR");
 
         btnVolverMenu.addActionListener(listener);
         btnSiguiente.addActionListener(listener);
+        btnRegresar.addActionListener(listener);
+    }
+    
+    public void habilitarSiguiente (boolean state) {
+        btnSiguiente.setEnabled(state);
+    }
+
+    public void mostrarPaginas(String titulo, String contenido, String imagen) {
+        lblTitulo.setText(titulo);
+        txtContenido.setText(contenido);
+        
+        if (imagen != null && !imagen.isEmpty()) {
+            java.net.URL icono = getClass().getResource(imagen);
+            if (icono != null) {
+                lblRecurso1.setIcon(new javax.swing.ImageIcon(icono));
+            } else {
+                lblRecurso1.setIcon(null);
+            }
+        } else {
+            lblRecurso1.setIcon(null);
+        }
     }
 
     /**
@@ -40,11 +62,10 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
         pnlBack = new javax.swing.JPanel();
         btnVolverMenu = new javax.swing.JButton();
         btnSiguiente = new javax.swing.JButton();
+        btnRegresar = new javax.swing.JButton();
         lblTitulo = new javax.swing.JLabel();
         txtContenido = new javax.swing.JTextArea();
-        lblRed = new javax.swing.JLabel();
-        lblBlue = new javax.swing.JLabel();
-        lblYellow = new javax.swing.JLabel();
+        lblRecurso1 = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -56,18 +77,23 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 610, -1, -1));
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 460, -1, -1));
 
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnNext.png"))); // NOI18N
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 660, -1, -1));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 470, -1, -1));
+
+        btnRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBack.png"))); // NOI18N
+        btnRegresar.setBorderPainted(false);
+        btnRegresar.setContentAreaFilled(false);
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 470, -1, -1));
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
-        lblTitulo.setText("Primary Colors");
-        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 30, -1, -1));
+        lblTitulo.setText("Title");
+        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 50, -1, -1));
 
         txtContenido.setEditable(false);
         txtContenido.setBackground(new java.awt.Color(204, 255, 255));
@@ -75,29 +101,15 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
         txtContenido.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         txtContenido.setForeground(new java.awt.Color(0, 0, 0));
         txtContenido.setRows(5);
-        txtContenido.setText("The Primary Colors are Red, Blue and Yellow.\nThey are primary because they cannot be made with any other color.");
+        txtContenido.setText("Lorem ipsum dolor sit amet, consectetur adipiscing elit. \nSed do eiusmod tempor incididunt ut labore et dolore magna \n\n\nullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.");
         txtContenido.setAutoscrolls(false);
         txtContenido.setCaretColor(new java.awt.Color(204, 255, 255));
         txtContenido.setOpaque(false);
-        pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 80, -1, 50));
+        pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 340, 50));
 
-        lblRed.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblRed.setForeground(new java.awt.Color(51, 0, 0));
-        lblRed.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblRed.png"))); // NOI18N
-        lblRed.setText("RED");
-        pnlBack.add(lblRed, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 170, -1, -1));
-
-        lblBlue.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblBlue.setForeground(new java.awt.Color(0, 0, 51));
-        lblBlue.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblBlue.png"))); // NOI18N
-        lblBlue.setText("BLUE");
-        pnlBack.add(lblBlue, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 260, -1, -1));
-
-        lblYellow.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblYellow.setForeground(new java.awt.Color(0, 0, 0));
-        lblYellow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblYellow.png"))); // NOI18N
-        lblYellow.setText("YELLOW");
-        pnlBack.add(lblYellow, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 340, -1, -1));
+        lblRecurso1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblRecurso1.setForeground(new java.awt.Color(51, 0, 0));
+        pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 170, 310, 260));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));
@@ -112,7 +124,7 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -131,13 +143,12 @@ public class GUI_ColoresPrimarios extends javax.swing.JFrame {
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnRegresar;
     private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel lblBackground;
-    private javax.swing.JLabel lblBlue;
-    private javax.swing.JLabel lblRed;
+    private javax.swing.JLabel lblRecurso1;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JLabel lblYellow;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextArea txtContenido;
     // End of variables declaration//GEN-END:variables

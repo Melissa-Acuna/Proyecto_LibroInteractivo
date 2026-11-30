@@ -72,7 +72,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnFamilia.setBorderPainted(false);
         btnFamilia.setContentAreaFilled(false);
         btnFamilia.addActionListener(this::btnFamiliaActionPerformed);
-        pnlBack.add(btnFamilia, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 240, -1, -1));
+        pnlBack.add(btnFamilia, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 240, -1, -1));
 
         btnComida.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnComida.setForeground(new java.awt.Color(0, 0, 0));
@@ -81,27 +81,27 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnComida.setBorderPainted(false);
         btnComida.setContentAreaFilled(false);
         btnComida.addActionListener(this::btnComidaActionPerformed);
-        pnlBack.add(btnComida, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 340, -1, -1));
+        pnlBack.add(btnComida, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 320, -1, -1));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnExit.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
         btnSalir.setContentAreaFilled(false);
         btnSalir.addActionListener(this::btnSalirActionPerformed);
-        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 630, -1, -1));
+        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 440, -1, -1));
 
         lblIndice.setBackground(new java.awt.Color(0, 0, 0));
         lblIndice.setFont(new java.awt.Font("Segoe UI Emoji", 1, 24)); // NOI18N
         lblIndice.setForeground(new java.awt.Color(0, 0, 0));
         lblIndice.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblIndice.png"))); // NOI18N
-        pnlBack.add(lblIndice, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 30, -1, -1));
+        pnlBack.add(lblIndice, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, -1, -1));
 
         lblInstruccion.setForeground(new java.awt.Color(0, 0, 0));
         lblInstruccion.setText("Press the flower, it will show the selected content!");
-        pnlBack.add(lblInstruccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 120, -1, -1));
+        pnlBack.add(lblInstruccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 100, -1, 30));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         lblBackground.setText("jLabel1");
-        pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 510, 760));
+        pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -100, 510, 760));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -111,7 +111,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 564, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
