@@ -213,6 +213,7 @@ public class ControladorSistema implements ActionListener {
     }
 
     // Muestra la página actual
+// Muestra la página actual
     private void mostrarPaginaActual() {
 
         int indiceReal = indiceTemas.get(posicion);
@@ -221,14 +222,36 @@ public class ControladorSistema implements ActionListener {
 
         if (pagina != null) {
 
+            String imagen = "";
+
+            // Imagenes del capitulo COLORS
+            if (temaActual.equals("COLORS")) {
+
+                if (pagina.getTitulo().equals("Primary Colors")) {
+                    imagen = "/images/colores 1.png";
+
+                } else if (pagina.getTitulo().equals("Secondary Colors")) {
+                    imagen = "/images/colores2.png";
+                }
+            } // Imagenes del capitulo FAMILY
+            else if (temaActual.equals("FAMILY")) {
+
+                if (pagina.getTitulo().equals("Immediate Family")) {
+                    imagen = "/images/familia 1.png";
+
+                } else if (pagina.getTitulo().equals("Extended Family")) {
+                    imagen = "/images/familia2.png";
+                }
+            }
+
             vistaLibro.mostrarPaginas(
                     pagina.getTitulo(),
                     pagina.mostrarContenido(),
-                    ""
+                    imagen
             );
 
-            boolean haySiguiente =
-                    posicion < indiceTemas.size() - 1
+            boolean haySiguiente
+                    = posicion < indiceTemas.size() - 1
                     || pagina instanceof PaginaActividad;
 
             vistaLibro.habilitarSiguiente(haySiguiente);
@@ -239,7 +262,6 @@ public class ControladorSistema implements ActionListener {
     private void prepararLibro() {
 
         // CAPITULO: COLORS
-
         modelo.agregarPagina(new PaginaInformativa(
                 "COLORS",
                 "Primary Colors",
@@ -262,7 +284,6 @@ public class ControladorSistema implements ActionListener {
         ));
 
         // CAPITULO: FAMILY
-
         modelo.agregarPagina(new PaginaInformativa(
                 "FAMILY",
                 "Immediate Family",
@@ -285,4 +306,3 @@ public class ControladorSistema implements ActionListener {
         ));
     }
 }
-
