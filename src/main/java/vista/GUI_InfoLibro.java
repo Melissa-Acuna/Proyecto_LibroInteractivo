@@ -17,9 +17,9 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
      */
     public GUI_InfoLibro() {
         initComponents();
-        
+
         txtContenido.setLineWrap(true);
-        
+
         txtContenido.setWrapStyleWord(true);
     }
 
@@ -33,22 +33,66 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         btnSiguiente.addActionListener(listener);
         btnRegresar.addActionListener(listener);
     }
-    
-    public void habilitarSiguiente (boolean state) {
+
+    public void habilitarSiguiente(boolean state) {
         btnSiguiente.setEnabled(state);
     }
 
     public void mostrarPaginas(String titulo, String contenido, String imagen) {
+
         lblTitulo.setText(titulo);
         txtContenido.setText(contenido);
-        
+
         if (imagen != null && !imagen.isEmpty()) {
+
             java.net.URL icono = getClass().getResource(imagen);
+
             if (icono != null) {
-                lblRecurso1.setIcon(new javax.swing.ImageIcon(icono));
+
+                javax.swing.ImageIcon imagenOriginal
+                        = new javax.swing.ImageIcon(icono);
+
+                // Espacio disponible para la imagen
+                int anchoDisponible = lblRecurso1.getWidth();
+                int altoDisponible = lblRecurso1.getHeight();
+
+                // Dimensiones originales
+                int anchoOriginal = imagenOriginal.getIconWidth();
+                int altoOriginal = imagenOriginal.getIconHeight();
+
+                // Calcula la escala sin deformar la imagen
+                double escala = Math.min(
+                        (double) anchoDisponible / anchoOriginal,
+                        (double) altoDisponible / altoOriginal
+                );
+
+                int nuevoAncho = (int) (anchoOriginal * escala);
+                int nuevoAlto = (int) (altoOriginal * escala);
+
+                // Redimensiona la imagen
+                java.awt.Image imagenEscalada
+                        = imagenOriginal.getImage().getScaledInstance(
+                                nuevoAncho,
+                                nuevoAlto,
+                                java.awt.Image.SCALE_SMOOTH
+                        );
+
+                lblRecurso1.setIcon(
+                        new javax.swing.ImageIcon(imagenEscalada)
+                );
+
+                lblRecurso1.setHorizontalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
+                lblRecurso1.setVerticalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
             } else {
                 lblRecurso1.setIcon(null);
             }
+
         } else {
             lblRecurso1.setIcon(null);
         }
