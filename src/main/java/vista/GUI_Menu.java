@@ -4,6 +4,7 @@
  */
 package vista;
 
+import java.awt.Font;
 import java.awt.event.ActionListener;
 
 /**
@@ -31,6 +32,11 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnFamilia.addActionListener(listener);
         btnComida.addActionListener(listener);
         btnSalir.addActionListener(listener);
+    }
+    
+    public void cargarFuentes () {
+        lblIndice.setFont(new Font ("Flavors", Font.PLAIN, 36));
+        lblInstruccion.setFont(new Font ("Freckle Face", Font.PLAIN, 12));
     }
 
     /**

@@ -5,6 +5,7 @@
 package vista;
 
 import java.awt.event.ActionListener;
+import java.awt.Font;
 
 /**
  *
@@ -97,6 +98,13 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
             lblRecurso1.setIcon(null);
         }
     }
+    
+    public void cargarFuentes () {
+        lblTitulo.setFont(new Font ("Flavors", Font.PLAIN, 24));
+        txtContenido.setFont(new Font ("Freckle Face", Font.PLAIN, 12));
+    }
+//    lblTitulo.setFont(new Font ("Flavors", Font.PLAIN, 24));
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
