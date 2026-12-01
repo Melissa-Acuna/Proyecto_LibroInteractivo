@@ -1,7 +1,3 @@
-nombre del proyecto, descripción, 
-público meta, integrantes, requisitos, instrucciones de instalación y ejecución, estructura general, 
-funciones disponibles y enlaces a documentación.
-
 El nombre que se le fué otorgado a este proyecto interactivo es "The little Bookworm" este proyecto consiste en 3 secciones (temas) en el cual cada sección ofrece a niños estudiantes de primaria de entre los 6 y 12 años, explicaciones muy sencillas de entender, ejercicios prácticos para poner a prueba lo aprendido, mensajes al instante para corregir o felicitar según cada respuesta, y un panel con el resumen de sus resultados. Con esto, tanto los pequeños como sus docentes o tutores pueden ver cómo van avanzando y reforzar las áreas que hagan falta de forma divertida.
 Este Proyecto está integrado por Edith Torres Quiros C27815, Mellisa Acuña y Emanuel Angulo.
 
