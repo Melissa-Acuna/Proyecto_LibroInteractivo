@@ -11,8 +11,6 @@ import java.awt.event.ActionListener;
  * @author Yirlani
  */
 public class GUI_ActividadFamilia extends javax.swing.JFrame {
-    
-
 
     /**
      * Creates new form GUI_ActividadFamilia
@@ -20,17 +18,115 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     public GUI_ActividadFamilia() {
         initComponents();
     }
-    
+
     public void addButtonListener(ActionListener listener) {
 
         //botones de navegacion
         btnVolverMenu.setActionCommand("VOLVER AL MENU");
         btnRegresar.setActionCommand("REGRESAR_ACTIVIDAD");
         btnSiguiente.setActionCommand("RESULTADOS");
+        btnPreguntaAnterior.setActionCommand("PREGUNTA ANTERIOR");
+        btnPreguntaSiguiente.setActionCommand("SIGUIENTE PREGUNTA");
+        btnOpcion1.setActionCommand("RESPUESTA");
+        btnOpcion2.setActionCommand("RESPUESTA");
+        btnOpcion3.setActionCommand("RESPUESTA");
 
         btnVolverMenu.addActionListener(listener);
         btnRegresar.addActionListener(listener);
         btnSiguiente.addActionListener(listener);
+        btnPreguntaAnterior.addActionListener(listener);
+        btnPreguntaSiguiente.addActionListener(listener);
+        btnOpcion1.addActionListener(listener);
+        btnOpcion2.addActionListener(listener);
+        btnOpcion3.addActionListener(listener);
+    }
+
+    public void mostrarPreg(int indice, int totalPreg, String pregunta, String imagen, String[] opciones, boolean respondida) {
+        lblProgreso.setText("Question " + indice + " of " + totalPreg);
+        lblPregunta.setText(pregunta);
+
+        if (imagen != null && !imagen.isEmpty()) {
+
+            java.net.URL icono = getClass().getResource(imagen);
+
+            if (icono != null) {
+
+                javax.swing.ImageIcon imagenOriginal
+                        = new javax.swing.ImageIcon(icono);
+
+                // Espacio disponible para la imagen
+                int anchoDisponible = lblImagen.getWidth();
+                int altoDisponible = lblImagen.getHeight();
+
+                // Dimensiones originales
+                int anchoOriginal = imagenOriginal.getIconWidth();
+                int altoOriginal = imagenOriginal.getIconHeight();
+
+                // Calcula la escala sin deformar la imagen
+                double escala = Math.min(
+                        (double) anchoDisponible / anchoOriginal,
+                        (double) altoDisponible / altoOriginal
+                );
+
+                int nuevoAncho = (int) (anchoOriginal * escala);
+                int nuevoAlto = (int) (altoOriginal * escala);
+
+                // Redimensiona la imagen
+                java.awt.Image imagenEscalada
+                        = imagenOriginal.getImage().getScaledInstance(
+                                nuevoAncho,
+                                nuevoAlto,
+                                java.awt.Image.SCALE_SMOOTH
+                        );
+
+                lblImagen.setIcon(
+                        new javax.swing.ImageIcon(imagenEscalada)
+                );
+
+                lblImagen.setHorizontalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
+                lblImagen.setVerticalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
+            } else {
+                lblImagen.setIcon(null);
+            }
+
+        } else {
+            lblImagen.setIcon(null);
+        }
+
+        if (opciones != null) {
+            if (opciones.length > 0) {
+                btnOpcion1.setText(opciones[0]);
+            }
+            if (opciones.length > 1) {
+                btnOpcion2.setText(opciones[1]);
+            }
+            if (opciones.length > 2) {
+                btnOpcion3.setText(opciones[2]);
+            }
+        }
+
+        boolean habilitarOps = !respondida;
+        btnOpcion1.setEnabled(habilitarOps);
+        btnOpcion2.setEnabled(habilitarOps);
+        btnOpcion3.setEnabled(habilitarOps);
+        btnPreguntaAnterior.setEnabled(indice > 0);
+        btnPreguntaSiguiente.setEnabled(indice < totalPreg - 1);
+    }
+    
+    public void bloquearOps () {
+        btnOpcion1.setEnabled(false);
+        btnOpcion2.setEnabled(false);
+        btnOpcion3.setEnabled(false);
+    }
+    
+    public void habilitarResultados (boolean estado) {
+        btnSiguiente.setEnabled(estado);
     }
 
     /**
@@ -49,9 +145,9 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
         lblProgreso = new javax.swing.JLabel();
         lblPregunta = new javax.swing.JLabel();
         lblImagen = new javax.swing.JLabel();
-        opcion2 = new javax.swing.JButton();
-        opcion3 = new javax.swing.JButton();
-        opcion1 = new javax.swing.JButton();
+        btnOpcion2 = new javax.swing.JButton();
+        btnOpcion3 = new javax.swing.JButton();
+        btnOpcion1 = new javax.swing.JButton();
         btnPreguntaSiguiente = new javax.swing.JButton();
         btnPreguntaAnterior = new javax.swing.JButton();
         lblBackground = new javax.swing.JLabel();
@@ -91,14 +187,14 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
         pnlBack.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 140, 270, -1));
         pnlBack.add(lblImagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 180, 110, 110));
 
-        opcion2.setText("opcion2");
-        pnlBack.add(opcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 340, -1, -1));
+        btnOpcion2.setText("opcion2");
+        pnlBack.add(btnOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(213, 340, 90, -1));
 
-        opcion3.setText("opcion3");
-        pnlBack.add(opcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 340, -1, -1));
+        btnOpcion3.setText("opcion3");
+        pnlBack.add(btnOpcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(353, 340, 90, -1));
 
-        opcion1.setText("opcion1");
-        pnlBack.add(opcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 340, -1, -1));
+        btnOpcion1.setText("opcion1");
+        pnlBack.add(btnOpcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 340, 90, -1));
 
         btnPreguntaSiguiente.setText("->");
         pnlBack.add(btnPreguntaSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 400, -1, -1));
@@ -134,9 +230,11 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnOpcion1;
+    private javax.swing.JButton btnOpcion2;
+    private javax.swing.JButton btnOpcion3;
     private javax.swing.JButton btnPreguntaAnterior;
     private javax.swing.JButton btnPreguntaSiguiente;
     private javax.swing.JButton btnRegresar;
@@ -146,9 +244,6 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     private javax.swing.JLabel lblImagen;
     private javax.swing.JLabel lblPregunta;
     private javax.swing.JLabel lblProgreso;
-    private javax.swing.JButton opcion1;
-    private javax.swing.JButton opcion2;
-    private javax.swing.JButton opcion3;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 }

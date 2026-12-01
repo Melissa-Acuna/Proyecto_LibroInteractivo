@@ -51,6 +51,26 @@ public class GUI_Resultados extends javax.swing.JFrame {
         }
     }
     
+    //mostrar los resultados de la actividad
+    public void mostrarResultados(int correctas, int incorrectas, int pregTotales) {
+
+        int porcentaje = (correctas * 100) / 3;
+
+        lblCorrectas.setText("Correct Answers: " + correctas);
+        lblIncorrectas.setText("Wrong Answers: " + incorrectas);
+        lblPorcentaje.setText("Percentage: " + porcentaje + "%");
+
+        if (porcentaje == 100) {
+            lblMensaje.setText("Excellent! All answers are correct.");
+
+        } else if (porcentaje >= 60) {
+            lblMensaje.setText("Good job! Keep practicing.");
+
+        } else {
+            lblMensaje.setText("You can try again.");
+        }
+    }
+    
     public void cargarFuentes () {
         lblTitulo.setFont(new Font ("Flavors", Font.PLAIN, 24));
         lblCorrectas.setFont(new Font ("Freckle Face", Font.PLAIN, 12));

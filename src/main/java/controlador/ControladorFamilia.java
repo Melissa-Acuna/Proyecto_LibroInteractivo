@@ -8,6 +8,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Random;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import modelo.BancoPreguntasFamilia;
 import modelo.PreguntaFamilia;
 import vista.GUI_ActividadFamilia;
@@ -30,7 +32,9 @@ public class ControladorFamilia implements ActionListener {
 
     private BancoPreguntasFamilia banco;
     private PreguntaFamilia[] preguntasAct;
+    private boolean[] respuestas;
 
+    private int indiceActual = 0;
     private int correctas = 0;
     private int incorrectas = 0;
 
@@ -48,9 +52,11 @@ public class ControladorFamilia implements ActionListener {
         this.banco = banco;
 
         this.preguntasAct = new PreguntaFamilia[preguntasTotales];
+        this.respuestas = new boolean[preguntasTotales];
 
         this.actFamilia.addButtonListener(this);
         this.resultados.addButtonListener(this);
+        this.actFamilia.habilitarResultados(false);
     }
 
     public void cargarPreg() {
@@ -76,26 +82,126 @@ public class ControladorFamilia implements ActionListener {
         }
     }
 
-    public void iniciar() {
+    public void iniciarAct() {
+        reiniciarPreg();
+        cargarPreg();
+        actualizarVista();
 
+        actFamilia.setLocationRelativeTo(null);
+        actFamilia.setVisible(true);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String opcion = e.getActionCommand();
+
+        switch (opcion) {
+            case "PREGUNTA ANTERIOR":
+                if (indiceActual > 0) {
+                    indiceActual--;
+                    actualizarVista();
+                }
+                break;
+
+            case "SIGUIENTE PREGUNTA":
+                if (indiceActual < preguntasTotales - 1) {
+                    indiceActual++;
+                    actualizarVista();
+                }
+                break;
+
+            case "RESPUESTA":
+                if (!respuestas[indiceActual]) {
+                    procesarResp(obtenerTxtBtn(e));
+                    respuestas[indiceActual] = true;
+                    actFamilia.bloquearOps();
+                    verificarAct();
+                }
+                break;
+
+            case "RESULTADOS":
+                resultados.mostrarResultados(correctas, incorrectas, preguntasTotales);
+                actFamilia.setVisible(false);
+                resultados.setLocationRelativeTo(null);
+                resultados.setVisible(true);
+                break;
+
+            case "REGRESAR_ACTIVIDAD":
+                actFamilia.setVisible(false);
+                vistaLibro.setLocationRelativeTo(null);
+                vistaLibro.setVisible(true);
+                break;
+
+            case "REGRESAR_RESULTADOS":
+                resultados.setVisible(false);
+                actFamilia.setLocationRelativeTo(null);
+                actFamilia.setVisible(true);
+                break;
+
+            case "VOLVER AL MENU":
+                actFamilia.setVisible(false);
+                resultados.setVisible(false);
+                vistaMenu.setLocationRelativeTo(null);
+                vistaMenu.setVisible(true);
+                break;
+
+            case "SALIR":
+                System.exit(0);
+                break;
+        }
     }
 
-    public void reiniciarPreg () {
+    public void actualizarVista() {
+        PreguntaFamilia pr = preguntasAct[indiceActual];
+
+        if (pr != null) {
+            actFamilia.mostrarPreg(indiceActual, preguntasTotales, pr.getEnunciado(), pr.getImagen(), pr.getOpciones(), respuestas[indiceActual]);
+        }
+    }
+
+    public void procesarResp(String choseOp) {
+        PreguntaFamilia pr = preguntasAct[indiceActual];
+
+        if (pr != null && choseOp != null) {
+            if (pr.verificarRespuesta(choseOp)) {
+                correctas++;
+                JOptionPane.showMessageDialog(actFamilia, "Correct!");
+            } else {
+                incorrectas++;
+                JOptionPane.showMessageDialog(actFamilia, "Wrong Answer.");
+            }
+        }
+    }
+
+    public String obtenerTxtBtn(ActionEvent e) {
+        if (e.getSource() instanceof JButton) {
+            return ((JButton) e.getSource()).getText();
+        }
+        return e.getActionCommand();
+    }
+
+    public void verificarAct() {
+        int hechas = 0;
         correctas = 0;
         incorrectas = 0;
 
-        pregunta1 = false;
-        pregunta2 = false;
-        pregunta3 = false;
-        pregunta4 = false;
-        pregunta5 = false;
-        
-//        actFamilia.reiniciarAct();
+        for (int i = 0; i < preguntasTotales; i++) {
+            if (respuestas[i]) {
+                hechas++;
+            }
+        }
+
+        actFamilia.habilitarResultados(hechas == preguntasTotales);
+    }
+
+    public void reiniciarPreg() {
+        indiceActual = 0;
+        correctas = 0;
+        incorrectas = 0;
+        for (int i = 0; i < preguntasTotales; i++) {
+            respuestas[i] = false;
+        }
+        actFamilia.habilitarResultados(false);
     }
 
 }

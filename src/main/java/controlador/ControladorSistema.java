@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import modelo.BancoPreguntasFamilia;
 import modelo.Libro;
 import modelo.Pagina;
 import vista.GUI_ActividadColores;
@@ -15,6 +16,7 @@ import vista.GUI_Menu;
 import vista.GUI_Resultados;
 import modelo.PaginaInformativa;
 import modelo.PaginaActividad;
+import vista.GUI_ActividadFamilia;
 import vista.GUI_InfoLibro;
 import vista.GUI_Portada;
 
@@ -30,6 +32,8 @@ public class ControladorSistema implements ActionListener {
 
     private Libro modelo;
     private ControladorColores controladorColores;
+    private ControladorFamilia controladorFamilia;
+    private BancoPreguntasFamilia banco;
 
     // Vistas
     private GUI_Menu vista;
@@ -37,6 +41,7 @@ public class ControladorSistema implements ActionListener {
     private GUI_InfoLibro vistaLibro;
     private GUI_ActividadColores vistaActividad;
     private GUI_Resultados vistaResultados;
+    private GUI_ActividadFamilia vistaActFamilia;
 
     public ControladorSistema() {
 
@@ -44,8 +49,9 @@ public class ControladorSistema implements ActionListener {
         vista = new GUI_Menu();
         portada = new GUI_Portada();
         vistaLibro = new GUI_InfoLibro();
-
+        banco = new BancoPreguntasFamilia();
         vistaActividad = new GUI_ActividadColores();
+        vistaActFamilia = new GUI_ActividadFamilia();
         vistaResultados = new GUI_Resultados();
 
         indiceTemas = new ArrayList<>();
@@ -53,17 +59,29 @@ public class ControladorSistema implements ActionListener {
         temaActual = "";
 
         prepararLibro();
+        configurarControladores();
 
         vista.addMenuListener(this);
         portada.addButtonListener(this);
         vistaLibro.addButtonListener(this);
 
+    }
+
+    public void configurarControladores() {
         controladorColores = new ControladorColores(
                 modelo,
                 vista,
                 vistaActividad,
                 vistaResultados,
                 vistaLibro
+        );
+
+        controladorFamilia = new ControladorFamilia(
+                vista,
+                vistaLibro,
+                vistaActFamilia,
+                vistaResultados,
+                banco
         );
     }
 
@@ -120,14 +138,12 @@ public class ControladorSistema implements ActionListener {
 
     // Busca y abre las páginas de un capítulo
     private void abrirTema(String tema) {
-
         indiceTemas.clear();
 
         int indice = modelo.buscarIndicePaginaPorTema(tema, 0);
 
         while (indice != -1) {
             indiceTemas.add(indice);
-
             indice = modelo.buscarIndicePaginaPorTema(
                     tema,
                     indice + 1
@@ -135,12 +151,10 @@ public class ControladorSistema implements ActionListener {
         }
 
         if (indiceTemas.isEmpty()) {
-
             JOptionPane.showMessageDialog(
                     vista,
                     "There are no pages registered for this chapter."
             );
-
             return;
         }
 
@@ -166,18 +180,15 @@ public class ControladorSistema implements ActionListener {
         Pagina pagina = modelo.obtenerPagina(indiceReal);
 
         if (pagina instanceof PaginaActividad) {
-
+            vistaLibro.setVisible(false);
             if (temaActual.equals("COLORS")) {
-                controladorColores.iniciarActividad();
-
+                vistaActividad.reiniciarActividad();
+                vistaActividad.habilitarSiguiente(false);
+                vistaActividad.setLocationRelativeTo(null);
+                vistaActividad.setVisible(true);
             } else if (temaActual.equals("FAMILY")) {
-
-                JOptionPane.showMessageDialog(
-                        vistaLibro,
-                        "The family activity is not connected yet."
-                );
+                     controladorFamilia.iniciarAct();
             }
-
         } else {
             avanzar();
         }
@@ -264,8 +275,8 @@ public class ControladorSistema implements ActionListener {
                 "Primary Colors",
                 1,
                 "There are lots of colors in the world, the sky has colors, gardens have lots more and people do to."
-                        + " Even if there are too many to even count we know their name and how they work."
-                        + " The Primary Colors are Red, Blue and Yellow. They cannot be made with any other color."
+                + " Even if there are too many to even count we know their name and how they work."
+                + " The Primary Colors are Red, Blue and Yellow. They cannot be made with any other color."
         ));
 
         modelo.agregarPagina(new PaginaInformativa(
@@ -273,7 +284,7 @@ public class ControladorSistema implements ActionListener {
                 "Secondary Colors",
                 2,
                 "When mixing two primary colors we can make secondary colors: Red + Yellow = Orange, Blue + Yellow = Green, Blue + Red = Purple."
-                        + " This is how our beautiful world can have flowers in every tone, trees with differents leaves, bugs and many more."
+                + " This is how our beautiful world can have flowers in every tone, trees with differents leaves, bugs and many more."
         ));
 
         modelo.agregarPagina(new PaginaActividad(
@@ -289,8 +300,8 @@ public class ControladorSistema implements ActionListener {
                 "Immediate Family",
                 1,
                 "There are lots of differents families, some families are big and some are small."
-                        + " Some families are loud and some are not, but we know every family is important in their own form."
-                        + " Mother, father, brother, and sister are members of the immediate family."
+                + " Some families are loud and some are not, but we know every family is important in their own form."
+                + " Mother, father, brother, and sister are members of the immediate family."
         ));
 
         modelo.agregarPagina(new PaginaInformativa(
@@ -298,7 +309,7 @@ public class ControladorSistema implements ActionListener {
                 "Extended Family",
                 2,
                 "When families grow some of their members change roles, some are old and others are not."
-                        + " Grandmother, grandfather, aunt, uncle, and cousin are part of the extended family."
+                + " Grandmother, grandfather, aunt, uncle, and cousin are part of the extended family."
         ));
 
         modelo.agregarPagina(new PaginaActividad(
@@ -307,28 +318,28 @@ public class ControladorSistema implements ActionListener {
                 3,
                 "Practice identifying family members and their relationships."
         ));
-        
-         // CAPITULO: FOOD
+
+        // CAPITULO: FOOD
         modelo.agregarPagina(new PaginaInformativa(
                 "FOOD",
                 "Types of Food",
                 1,
                 "Food is such a big thing in all the world and it is different even when they seem to be the same."
-                        + " Some food is exclusive of ones country and some food is a mix of one, two, three or more cultures."
-                        + " But even if the food seems different we know they are name almost the same in their own categories."
-                        + " Meat, dairy, vegetables, fruits and grains are some types of food."
+                + " Some food is exclusive of ones country and some food is a mix of one, two, three or more cultures."
+                + " But even if the food seems different we know they are name almost the same in their own categories."
+                + " Meat, dairy, vegetables, fruits and grains are some types of food."
         ));
-        
+
         modelo.agregarPagina(new PaginaInformativa(
                 "FOOD",
                 "Costa Rican Food",
                 2,
                 "Our country has all kinds of dishes. We are know for our healthy food and our healthy life."
-                        + " Some places like Nicoya are know for having really really old people and science has prove that our healthy food helped."
-                        + " Like Mr. Jose Flores, he is 119 years old. Can you believe it."
-                        + " Gallo Pinto, Olla de Carne, Casado and Sopa Negra are some of our most popular everyday dishes."
+                + " Some places like Nicoya are know for having really really old people and science has prove that our healthy food helped."
+                + " Like Mr. Jose Flores, he is 119 years old. Can you believe it."
+                + " Gallo Pinto, Olla de Carne, Casado and Sopa Negra are some of our most popular everyday dishes."
         ));
-        
+
         modelo.agregarPagina(new PaginaActividad(
                 "FOOD",
                 "Practice",

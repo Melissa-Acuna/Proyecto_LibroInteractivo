@@ -133,33 +133,33 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="opcion2">
+        <Component class="javax.swing.JButton" name="btnOpcion2">
           <Properties>
             <Property name="text" type="java.lang.String" value="opcion2"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="220" y="340" width="-1" height="-1"/>
+              <AbsoluteConstraints x="213" y="340" width="90" height="-1"/>
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="opcion3">
+        <Component class="javax.swing.JButton" name="btnOpcion3">
           <Properties>
             <Property name="text" type="java.lang.String" value="opcion3"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="370" y="340" width="-1" height="-1"/>
+              <AbsoluteConstraints x="353" y="340" width="90" height="-1"/>
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="opcion1">
+        <Component class="javax.swing.JButton" name="btnOpcion1">
           <Properties>
             <Property name="text" type="java.lang.String" value="opcion1"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="70" y="340" width="-1" height="-1"/>
+              <AbsoluteConstraints x="70" y="340" width="90" height="-1"/>
             </Constraint>
           </Constraints>
         </Component>
