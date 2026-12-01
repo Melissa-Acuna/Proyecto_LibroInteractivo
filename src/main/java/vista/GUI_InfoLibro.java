@@ -17,6 +17,10 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
      */
     public GUI_InfoLibro() {
         initComponents();
+
+        txtContenido.setLineWrap(true);
+
+        txtContenido.setWrapStyleWord(true);
     }
 
     public void addButtonListener(ActionListener listener) {
@@ -29,22 +33,66 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         btnSiguiente.addActionListener(listener);
         btnRegresar.addActionListener(listener);
     }
-    
-    public void habilitarSiguiente (boolean state) {
+
+    public void habilitarSiguiente(boolean state) {
         btnSiguiente.setEnabled(state);
     }
 
     public void mostrarPaginas(String titulo, String contenido, String imagen) {
+
         lblTitulo.setText(titulo);
         txtContenido.setText(contenido);
-        
+
         if (imagen != null && !imagen.isEmpty()) {
+
             java.net.URL icono = getClass().getResource(imagen);
+
             if (icono != null) {
-                lblRecurso1.setIcon(new javax.swing.ImageIcon(icono));
+
+                javax.swing.ImageIcon imagenOriginal
+                        = new javax.swing.ImageIcon(icono);
+
+                // Espacio disponible para la imagen
+                int anchoDisponible = lblRecurso1.getWidth();
+                int altoDisponible = lblRecurso1.getHeight();
+
+                // Dimensiones originales
+                int anchoOriginal = imagenOriginal.getIconWidth();
+                int altoOriginal = imagenOriginal.getIconHeight();
+
+                // Calcula la escala sin deformar la imagen
+                double escala = Math.min(
+                        (double) anchoDisponible / anchoOriginal,
+                        (double) altoDisponible / altoOriginal
+                );
+
+                int nuevoAncho = (int) (anchoOriginal * escala);
+                int nuevoAlto = (int) (altoOriginal * escala);
+
+                // Redimensiona la imagen
+                java.awt.Image imagenEscalada
+                        = imagenOriginal.getImage().getScaledInstance(
+                                nuevoAncho,
+                                nuevoAlto,
+                                java.awt.Image.SCALE_SMOOTH
+                        );
+
+                lblRecurso1.setIcon(
+                        new javax.swing.ImageIcon(imagenEscalada)
+                );
+
+                lblRecurso1.setHorizontalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
+                lblRecurso1.setVerticalAlignment(
+                        javax.swing.SwingConstants.CENTER
+                );
+
             } else {
                 lblRecurso1.setIcon(null);
             }
+
         } else {
             lblRecurso1.setIcon(null);
         }
@@ -90,26 +138,27 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         btnRegresar.setContentAreaFilled(false);
         pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 470, -1, -1));
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
+        lblTitulo.setFont(new java.awt.Font("Flavors", 0, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(102, 0, 0));
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Title");
-        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 50, -1, -1));
+        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 220, -1));
 
         txtContenido.setEditable(false);
         txtContenido.setBackground(new java.awt.Color(204, 255, 255));
         txtContenido.setColumns(20);
-        txtContenido.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
-        txtContenido.setForeground(new java.awt.Color(0, 0, 0));
+        txtContenido.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        txtContenido.setForeground(new java.awt.Color(153, 51, 0));
         txtContenido.setRows(5);
         txtContenido.setText("Lorem ipsum dolor sit amet, consectetur adipiscing elit. \nSed do eiusmod tempor incididunt ut labore et dolore magna \n\n\nullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.");
         txtContenido.setAutoscrolls(false);
         txtContenido.setCaretColor(new java.awt.Color(204, 255, 255));
         txtContenido.setOpaque(false);
-        pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 340, 50));
+        pnlBack.add(txtContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 80, 380, 100));
 
         lblRecurso1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRecurso1.setForeground(new java.awt.Color(51, 0, 0));
-        pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 170, 310, 260));
+        pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 190, 310, 260));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));

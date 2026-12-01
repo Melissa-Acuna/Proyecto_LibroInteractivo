@@ -18,17 +18,14 @@ import vista.GUI_Resultados;
  */
 public class ControladorColores implements ActionListener {
 
-    private Libro modelo;
-
-    //contadores de respuestas
+    // Contadores de respuestas
     private int respuestasCorrectas = 0;
     private int respuestasIncorrectas = 0;
 
-    //control para saber qué preguntas ya fueron contestadas
+    // Control de preguntas respondidas
     private boolean pregunta1Respondida = false;
     private boolean pregunta2Respondida = false;
     private boolean pregunta3Respondida = false;
-    
 
     // Vistas
     private GUI_Menu vistaMenu;
@@ -36,15 +33,17 @@ public class ControladorColores implements ActionListener {
     private GUI_Resultados resultados;
     private GUI_InfoLibro vistaLibro;
 
-    public ControladorColores(Libro modelo, GUI_Menu vistaMenu, GUI_ActividadColores actividadColores, GUI_Resultados resultados, GUI_InfoLibro vistaLibro) {
-        this.modelo = modelo;
+    public ControladorColores(Libro modelo, GUI_Menu vistaMenu,
+            GUI_ActividadColores actividadColores,
+            GUI_Resultados resultados, GUI_InfoLibro vistaLibro) {
+
         this.vistaMenu = vistaMenu;
         this.actividadColores = actividadColores;
         this.resultados = resultados;
         this.vistaLibro = vistaLibro;
+
         actividadColores.addButtonListener(this);
         resultados.addButtonListener(this);
-        vistaLibro.addButtonListener(this);
 
         actividadColores.habilitarSiguiente(false);
     }
@@ -56,40 +55,20 @@ public class ControladorColores implements ActionListener {
 
         switch (op) {
 
-//            case "SIGUIENTE":
-//                vistaPrimarios.setVisible(false);
-//                vistaSecundarios.setLocationRelativeTo(null);
-//                vistaSecundarios.setVisible(true);
-//                break;
-
             case "ACTIVIDAD":
-                vistaLibro.setVisible(false);
-                actividadColores.setLocationRelativeTo(null);
-                actividadColores.setVisible(true);
+                iniciarActividad();
                 break;
 
-                //lo modifiqué para que agregara los resultados de la actividad
             case "RESULTADOS":
-                resultados.mostrarResultados(respuestasCorrectas, respuestasIncorrectas);
+                resultados.mostrarResultados(
+                        respuestasCorrectas,
+                        respuestasIncorrectas
+                );
 
                 actividadColores.setVisible(false);
                 resultados.setLocationRelativeTo(null);
                 resultados.setVisible(true);
                 break;
-
-//            case "VOLVER AL MENU":
-//                vistaPrimarios.setVisible(false);
-//                vistaMenu.setVisible(true);
-//                vistaSecundarios.setVisible(false);
-//                actividadColores.setVisible(false);
-//                resultados.setVisible(false);
-//                vistaMenu.setVisible(true);
-//                break;
-//
-//            case "REGRESAR":
-//                vistaSecundarios.setVisible(false);
-//                vistaPrimarios.setVisible(true);
-//                break;
 
             case "REGRESAR_ACTIVIDAD":
                 actividadColores.setVisible(false);
@@ -101,11 +80,20 @@ public class ControladorColores implements ActionListener {
                 actividadColores.setVisible(true);
                 break;
 
+            case "VOLVER AL MENU":
+                actividadColores.setVisible(false);
+                resultados.setVisible(false);
+                vistaLibro.setVisible(false);
+
+                vistaMenu.setLocationRelativeTo(null);
+                vistaMenu.setVisible(true);
+                break;
+
             case "SALIR":
                 System.exit(0);
                 break;
 
-            //respuestas de la actividad
+            // Pregunta 1: Orange
             case "NARANJA_CORRECTO":
                 if (!pregunta1Respondida) {
                     respuestasCorrectas++;
@@ -117,7 +105,6 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "NARANJA_INCORRECTO":
-
                 if (!pregunta1Respondida) {
                     respuestasIncorrectas++;
                     pregunta1Respondida = true;
@@ -127,8 +114,8 @@ public class ControladorColores implements ActionListener {
                 }
                 break;
 
+            // Pregunta 2: Green
             case "VERDE_CORRECTO":
-
                 if (!pregunta2Respondida) {
                     respuestasCorrectas++;
                     pregunta2Respondida = true;
@@ -139,7 +126,6 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "VERDE_INCORRECTO":
-
                 if (!pregunta2Respondida) {
                     respuestasIncorrectas++;
                     pregunta2Respondida = true;
@@ -149,8 +135,8 @@ public class ControladorColores implements ActionListener {
                 }
                 break;
 
+            // Pregunta 3: Purple
             case "MORADO_CORRECTO":
-
                 if (!pregunta3Respondida) {
                     respuestasCorrectas++;
                     pregunta3Respondida = true;
@@ -161,7 +147,6 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "MORADO_INCORRECTO":
-
                 if (!pregunta3Respondida) {
                     respuestasIncorrectas++;
                     pregunta3Respondida = true;
@@ -173,17 +158,34 @@ public class ControladorColores implements ActionListener {
         }
     }
 
-    //verifica si las preguntas fueron respondidas
+    // Inicia o reinicia la actividad
+    public void iniciarActividad() {
+
+        respuestasCorrectas = 0;
+        respuestasIncorrectas = 0;
+
+        pregunta1Respondida = false;
+        pregunta2Respondida = false;
+        pregunta3Respondida = false;
+
+        actividadColores.reiniciarActividad();
+        actividadColores.habilitarSiguiente(false);
+
+        vistaLibro.setVisible(false);
+        resultados.setVisible(false);
+
+        actividadColores.setLocationRelativeTo(null);
+        actividadColores.setVisible(true);
+    }
+
+    // Verifica si todas las preguntas fueron respondidas
     private void verificarActividad() {
 
-        if (pregunta1Respondida && pregunta2Respondida && pregunta3Respondida) {
+        if (pregunta1Respondida
+                && pregunta2Respondida
+                && pregunta3Respondida) {
+
             actividadColores.habilitarSiguiente(true);
         }
     }
-
-//    public void iniciar() {
-//
-//        vistaPrimarios.setLocationRelativeTo(null);
-//        vistaPrimarios.setVisible(true);
-//    }
 }

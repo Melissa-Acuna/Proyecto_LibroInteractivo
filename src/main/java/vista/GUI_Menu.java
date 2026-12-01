@@ -90,12 +90,14 @@ public class GUI_Menu extends javax.swing.JFrame {
         pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 440, -1, -1));
 
         lblIndice.setBackground(new java.awt.Color(0, 0, 0));
-        lblIndice.setFont(new java.awt.Font("Segoe UI Emoji", 1, 24)); // NOI18N
-        lblIndice.setForeground(new java.awt.Color(0, 0, 0));
-        lblIndice.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lblIndice.png"))); // NOI18N
-        pnlBack.add(lblIndice, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, -1, -1));
+        lblIndice.setFont(new java.awt.Font("Flavors", 0, 36)); // NOI18N
+        lblIndice.setForeground(new java.awt.Color(153, 51, 0));
+        lblIndice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblIndice.setText("Indice");
+        pnlBack.add(lblIndice, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 50, 190, -1));
 
-        lblInstruccion.setForeground(new java.awt.Color(0, 0, 0));
+        lblInstruccion.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblInstruccion.setForeground(new java.awt.Color(153, 51, 0));
         lblInstruccion.setText("Press the flower, it will show the selected content!");
         pnlBack.add(lblInstruccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 100, -1, 30));
 

@@ -39,31 +39,15 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lblIncorrectas.setText("Wrong Answers: " + incorrectas);
         lblPorcentaje.setText("Percentage: " + porcentaje + "%");
 
-        //mensaje según el resultado obtenido
         if (porcentaje == 100) {
-            lblMensaje.setText("Good Job! You have answer all perfectly.");
+            lblMensaje.setText("Excellent! All answers are correct.");
 
         } else if (porcentaje >= 60) {
-            lblMensaje.setText("Nice! Keep practicing.");
+            lblMensaje.setText("Good job! Keep practicing.");
 
         } else {
             lblMensaje.setText("You can try again.");
-        lblCorrectas.setText("Respuestas correctas: " + correctas);
-        lblIncorrectas.setText("Respuestas incorrectas: " + incorrectas);
-        lblPorcentaje.setText("Porcentaje: " + porcentaje + "%");
-
-        //mensaje según el resultado obtenido
-        if (porcentaje == 100) {
-            lblMensaje.setText("Excelente! Todas las respuestas son correctas.");
-
-        } else if (porcentaje >= 60) {
-            lblMensaje.setText("Buen trabajo! Sigue practicando.");
-
-        } else {
-            lblMensaje.setText("Puedes volver a intentarlo");
         }
-        
-    }
     }
 
     /**
@@ -85,10 +69,10 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lblPorcentaje = new javax.swing.JLabel();
         lblMensaje = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
-        lblCorrectas1 = new javax.swing.JLabel();
-        lblIncorrectas1 = new javax.swing.JLabel();
-        lblPorcentaje1 = new javax.swing.JLabel();
-        lblMensaje1 = new javax.swing.JLabel();
+        lblCorrectas2 = new javax.swing.JLabel();
+        lblIncorrectas2 = new javax.swing.JLabel();
+        lblPorcentaje2 = new javax.swing.JLabel();
+        lblMensaje2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(510, 760));
@@ -107,31 +91,35 @@ public class GUI_Resultados extends javax.swing.JFrame {
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBackMenu.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 40, -1, -1));
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 450, -1, -1));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnExit.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
         btnSalir.setContentAreaFilled(false);
-        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 440, -1, -1));
+        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 380, -1, -1));
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
+        lblTitulo.setFont(new java.awt.Font("Flavors", 0, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(102, 0, 0));
         lblTitulo.setText("Score");
         pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 100, -1, -1));
 
-        lblCorrectas.setForeground(new java.awt.Color(0, 0, 0));
+        lblCorrectas.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblCorrectas.setForeground(new java.awt.Color(153, 51, 0));
         lblCorrectas.setText("Correct Answers: ");
         pnlBack.add(lblCorrectas, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 150, -1, -1));
 
-        lblIncorrectas.setForeground(new java.awt.Color(0, 0, 0));
+        lblIncorrectas.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblIncorrectas.setForeground(new java.awt.Color(153, 51, 0));
         lblIncorrectas.setText("Respuestas incorrectas: 0");
         pnlBack.add(lblIncorrectas, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 180, -1, -1));
 
-        lblPorcentaje.setForeground(new java.awt.Color(0, 0, 0));
+        lblPorcentaje.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblPorcentaje.setForeground(new java.awt.Color(153, 51, 0));
         lblPorcentaje.setText("Percentaje: ");
         pnlBack.add(lblPorcentaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, -1, -1));
 
-        lblMensaje.setForeground(new java.awt.Color(0, 0, 0));
+        lblMensaje.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblMensaje.setForeground(new java.awt.Color(153, 51, 0));
         lblMensaje.setText("Activity Complete!");
         pnlBack.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 250, -1, -1));
 
@@ -140,21 +128,21 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lblBackground.setMinimumSize(new java.awt.Dimension(553, 768));
         pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
-        lblCorrectas1.setForeground(new java.awt.Color(0, 0, 0));
-        lblCorrectas1.setText("Respuestas correctas: 0");
-        pnlBack.add(lblCorrectas1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 180, -1, -1));
+        lblCorrectas2.setForeground(new java.awt.Color(0, 0, 0));
+        lblCorrectas2.setText("Respuestas correctas: 0");
+        pnlBack.add(lblCorrectas2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 180, -1, -1));
 
-        lblIncorrectas1.setForeground(new java.awt.Color(0, 0, 0));
-        lblIncorrectas1.setText("Respuestas incorrectas: 0");
-        pnlBack.add(lblIncorrectas1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, -1, -1));
+        lblIncorrectas2.setForeground(new java.awt.Color(0, 0, 0));
+        lblIncorrectas2.setText("Respuestas incorrectas: 0");
+        pnlBack.add(lblIncorrectas2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, -1, -1));
 
-        lblPorcentaje1.setForeground(new java.awt.Color(0, 0, 0));
-        lblPorcentaje1.setText("Porcentaje: 0%");
-        pnlBack.add(lblPorcentaje1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 260, -1, -1));
+        lblPorcentaje2.setForeground(new java.awt.Color(0, 0, 0));
+        lblPorcentaje2.setText("Porcentaje: 0%");
+        pnlBack.add(lblPorcentaje2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 260, -1, -1));
 
-        lblMensaje1.setForeground(new java.awt.Color(0, 0, 0));
-        lblMensaje1.setText("Completa la actividad!");
-        pnlBack.add(lblMensaje1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, -1, -1));
+        lblMensaje2.setForeground(new java.awt.Color(0, 0, 0));
+        lblMensaje2.setText("Completa la actividad!");
+        pnlBack.add(lblMensaje2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -184,13 +172,13 @@ public class GUI_Resultados extends javax.swing.JFrame {
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblCorrectas;
-    private javax.swing.JLabel lblCorrectas1;
+    private javax.swing.JLabel lblCorrectas2;
     private javax.swing.JLabel lblIncorrectas;
-    private javax.swing.JLabel lblIncorrectas1;
+    private javax.swing.JLabel lblIncorrectas2;
     private javax.swing.JLabel lblMensaje;
-    private javax.swing.JLabel lblMensaje1;
+    private javax.swing.JLabel lblMensaje2;
     private javax.swing.JLabel lblPorcentaje;
-    private javax.swing.JLabel lblPorcentaje1;
+    private javax.swing.JLabel lblPorcentaje2;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
