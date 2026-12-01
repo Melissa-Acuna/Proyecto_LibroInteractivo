@@ -89,14 +89,7 @@ public class ControladorSistema implements ActionListener {
                 break;
 
             case "COMIDA":
-<<<<<<< HEAD
                 abrirTema("FOOD");
-=======
-                JOptionPane.showMessageDialog(
-                        vista,
-                        "The food chapter is not available yet."
-                );
->>>>>>> 2abbcae76dc4ad4f9f923ad01835b588613aa081
                 break;
 
             case "SIGUIENTE":
