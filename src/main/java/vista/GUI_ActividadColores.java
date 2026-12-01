@@ -82,7 +82,7 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
         btnRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBack.png"))); // NOI18N
         btnRegresar.setBorderPainted(false);
         btnRegresar.setContentAreaFilled(false);
-        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 20, -1, -1));
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, -1, -1));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBackMenu.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
@@ -94,17 +94,17 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
-        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 450, -1, -1));
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 460, -1, -1));
 
         ColorSecundario1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         ColorSecundario1.setForeground(new java.awt.Color(0, 0, 0));
         ColorSecundario1.setText("Orange");
-        pnlBack.add(ColorSecundario1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 40, -1, -1));
+        pnlBack.add(ColorSecundario1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 60, -1, -1));
 
         ColorSecundario2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         ColorSecundario2.setForeground(new java.awt.Color(0, 0, 0));
         ColorSecundario2.setText("Green");
-        pnlBack.add(ColorSecundario2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 170, -1, -1));
+        pnlBack.add(ColorSecundario2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 170, -1, -1));
 
         ColorSecundario3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         ColorSecundario3.setForeground(new java.awt.Color(0, 0, 0));
@@ -113,10 +113,10 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
 
         btnRojoAmarillo.setText("Red + Yellow");
         btnRojoAmarillo.addActionListener(this::btnRojoAmarilloActionPerformed);
-        pnlBack.add(btnRojoAmarillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 110, -1, -1));
+        pnlBack.add(btnRojoAmarillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 130, -1, -1));
 
         btnAzulAmarillo.setText("Blue + Yellow");
-        pnlBack.add(btnAzulAmarillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 110, -1, -1));
+        pnlBack.add(btnAzulAmarillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 130, -1, -1));
 
         btnAmarilloAzul.setText("Yellow + Blue");
         pnlBack.add(btnAmarilloAzul, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 250, -1, -1));

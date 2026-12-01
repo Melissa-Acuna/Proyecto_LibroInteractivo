@@ -4,6 +4,8 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Yirlani
@@ -18,6 +20,18 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     public GUI_ActividadFamilia() {
         initComponents();
     }
+    
+    public void addButtonListener(ActionListener listener) {
+
+        //botones de navegacion
+        btnVolverMenu.setActionCommand("VOLVER AL MENU");
+        btnRegresar.setActionCommand("REGRESAR_ACTIVIDAD");
+        btnSiguiente.setActionCommand("RESULTADOS");
+
+        btnVolverMenu.addActionListener(listener);
+        btnRegresar.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -29,25 +43,93 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
+        btnRegresar = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
+        btnVolverMenu = new javax.swing.JButton();
+        lblProgreso = new javax.swing.JLabel();
+        lblPregunta = new javax.swing.JLabel();
+        lblImagen = new javax.swing.JLabel();
+        opcion2 = new javax.swing.JButton();
+        opcion3 = new javax.swing.JButton();
+        opcion1 = new javax.swing.JButton();
+        btnPreguntaSiguiente = new javax.swing.JButton();
+        btnPreguntaAnterior = new javax.swing.JButton();
+        lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlBack.setBackground(new java.awt.Color(204, 255, 255));
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnRegresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBack.png"))); // NOI18N
+        btnRegresar.setBorderPainted(false);
+        btnRegresar.setContentAreaFilled(false);
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
+
+        btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnNext.png"))); // NOI18N
+        btnSiguiente.setBorderPainted(false);
+        btnSiguiente.setContentAreaFilled(false);
+        btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 460, -1, -1));
+
+        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnBackMenu.png"))); // NOI18N
+        btnVolverMenu.setBorderPainted(false);
+        btnVolverMenu.setContentAreaFilled(false);
+        btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 450, -1, -1));
+
+        lblProgreso.setFont(new java.awt.Font("Flavors", 0, 18)); // NOI18N
+        lblProgreso.setForeground(new java.awt.Color(51, 0, 0));
+        lblProgreso.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblProgreso.setText("Progreso");
+        pnlBack.add(lblProgreso, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 200, -1));
+
+        lblPregunta.setFont(new java.awt.Font("Freckle Face", 0, 12)); // NOI18N
+        lblPregunta.setForeground(new java.awt.Color(153, 51, 0));
+        lblPregunta.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPregunta.setText("Predgunta");
+        pnlBack.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(114, 140, 270, -1));
+        pnlBack.add(lblImagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 180, 110, 110));
+
+        opcion2.setText("opcion2");
+        pnlBack.add(opcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 340, -1, -1));
+
+        opcion3.setText("opcion3");
+        pnlBack.add(opcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 340, -1, -1));
+
+        opcion1.setText("opcion1");
+        pnlBack.add(opcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 340, -1, -1));
+
+        btnPreguntaSiguiente.setText("->");
+        pnlBack.add(btnPreguntaSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 400, -1, -1));
+
+        btnPreguntaAnterior.setText("<-");
+        pnlBack.add(btnPreguntaAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 400, -1, -1));
+
+        lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
+        pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, 428, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, 449, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSiguienteActionPerformed
+
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -55,6 +137,18 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnPreguntaAnterior;
+    private javax.swing.JButton btnPreguntaSiguiente;
+    private javax.swing.JButton btnRegresar;
+    private javax.swing.JButton btnSiguiente;
+    private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JLabel lblBackground;
+    private javax.swing.JLabel lblImagen;
+    private javax.swing.JLabel lblPregunta;
+    private javax.swing.JLabel lblProgreso;
+    private javax.swing.JButton opcion1;
+    private javax.swing.JButton opcion2;
+    private javax.swing.JButton opcion3;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 }

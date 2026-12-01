@@ -168,7 +168,7 @@ public class GUI_InfoLibro extends javax.swing.JFrame {
         lblRecurso1.setForeground(new java.awt.Color(51, 0, 0));
         pnlBack.add(lblRecurso1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 190, 310, 260));
 
-        lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
+        lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background1.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));
         lblBackground.setMinimumSize(new java.awt.Dimension(553, 768));
         pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
