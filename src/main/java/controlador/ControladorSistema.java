@@ -187,7 +187,7 @@ public class ControladorSistema implements ActionListener {
                 vistaActividad.setLocationRelativeTo(null);
                 vistaActividad.setVisible(true);
             } else if (temaActual.equals("FAMILY")) {
-                     controladorFamilia.iniciarAct();
+                controladorFamilia.iniciarAct();
             }
         } else {
             avanzar();
@@ -340,10 +340,53 @@ public class ControladorSistema implements ActionListener {
                 + " Gallo Pinto, Olla de Carne, Casado and Sopa Negra are some of our most popular everyday dishes."
         ));
 
+        modelo.agregarPagina(new PaginaInformativa(
+                "FOOD",
+                "Gallo Pinto",
+                3,
+                "Ingredients:"
+                + "\n1. Rice"
+                + "\n2. Beans"
+                + "\n3. Onion"
+                + "\n4. Sweet Pepper"
+        ));
+
+        modelo.agregarPagina(new PaginaInformativa(
+                "FOOD",
+                "Olla de Carne",
+                4,
+                "Ingredients:"
+                + "\n1. Beef meat    "+ "    2. Sweet Corn    "+"    3. Garlic"
+                + "\n4. Sweet Potato    "+"    5. Cabbage    "+"    6. Sweet Pepper"
+                + "\n7. Potato    "+"    8. Squash    "+"    9. Celery"
+                + "\n10. Carrot    "+"    11. Coriander"
+        ));
+
+        modelo.agregarPagina(new PaginaInformativa(
+                "FOOD",
+                "Casado",
+                5,
+                "Ingredients:"
+                + "\n1. Rice    "+ "    2. Beans"
+                + "\n3. Meat    "+"    4. Plantains"
+                + "\n5. Lettuce    "+"    6. Tomato"
+                + "\n7. Cucumber    "+"    8. Carrot"
+        ));
+
+        modelo.agregarPagina(new PaginaInformativa(
+                "FOOD",
+                "Sopa Negra",
+                6,
+                 "Ingredients:"
+                + "\n1. Beans    "+ "    2. Eggs"
+                + "\n3. Onion    "+"    4. Sweet Pepper"
+                + "\n5. Coriander    "+"    6. Garlic"
+        ));
+
         modelo.agregarPagina(new PaginaActividad(
                 "FOOD",
                 "Practice",
-                3,
+                7,
                 "Choose the correct ingredients for every Costa Rican dish."
         ));
     }
