@@ -48,7 +48,6 @@ public class TemporizadorActividad {
     }
 
     public void reiniciar(int segundos) {
-
         detener();
         segundosRestantes = segundos;
     }

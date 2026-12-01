@@ -6,6 +6,7 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
 import modelo.Libro;
 import vista.GUI_ActividadColores;
 import vista.GUI_InfoLibro;
@@ -26,6 +27,8 @@ public class ControladorColores implements ActionListener {
     private boolean pregunta1Respondida = false;
     private boolean pregunta2Respondida = false;
     private boolean pregunta3Respondida = false;
+    private TemporizadorActividad temporizador;
+    private int limiteTiempo = 60;
 
     // Vistas
     private GUI_Menu vistaMenu;
@@ -41,6 +44,7 @@ public class ControladorColores implements ActionListener {
         this.actividadColores = actividadColores;
         this.resultados = resultados;
         this.vistaLibro = vistaLibro;
+        this.temporizador = new TemporizadorActividad(limiteTiempo);
 
         actividadColores.addButtonListener(this);
         resultados.addButtonListener(this);
@@ -57,9 +61,11 @@ public class ControladorColores implements ActionListener {
 
             case "ACTIVIDAD":
                 iniciarActividad();
+
                 break;
 
             case "RESULTADOS":
+                temporizador.detener();
                 resultados.mostrarResultados(
                         respuestasCorrectas,
                         respuestasIncorrectas
@@ -71,6 +77,7 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "REGRESAR_ACTIVIDAD":
+                temporizador.detener();
                 actividadColores.setVisible(false);
                 vistaLibro.setVisible(true);
                 break;
@@ -81,6 +88,7 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "VOLVER AL MENU":
+                temporizador.detener();
                 actividadColores.setVisible(false);
                 resultados.setVisible(false);
                 vistaLibro.setVisible(false);
@@ -90,6 +98,7 @@ public class ControladorColores implements ActionListener {
                 break;
 
             case "SALIR":
+                temporizador.detener();
                 System.exit(0);
                 break;
 
@@ -158,6 +167,22 @@ public class ControladorColores implements ActionListener {
         }
     }
 
+    public void iniciarTempo() {
+        temporizador.reiniciar(limiteTiempo);
+        actividadColores.actualizarTiempo(temporizador.formatear());
+        temporizador.iniciar(e -> {
+
+            actividadColores.actualizarTiempo(temporizador.formatear());
+
+            if (temporizador.getSegundosRestantes() <= 0) {
+                actividadColores.bloquearActividad();
+                actividadColores.habilitarSiguiente(true);
+
+                JOptionPane.showMessageDialog(actividadColores, "Time is up! You can view your results.");
+            }
+        });
+    }
+
     // Inicia o reinicia la actividad
     public void iniciarActividad() {
 
@@ -173,6 +198,8 @@ public class ControladorColores implements ActionListener {
 
         vistaLibro.setVisible(false);
         resultados.setVisible(false);
+
+        iniciarTempo();
 
         actividadColores.setLocationRelativeTo(null);
         actividadColores.setVisible(true);
