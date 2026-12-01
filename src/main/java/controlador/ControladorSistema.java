@@ -182,10 +182,7 @@ public class ControladorSistema implements ActionListener {
         if (pagina instanceof PaginaActividad) {
             vistaLibro.setVisible(false);
             if (temaActual.equals("COLORS")) {
-                vistaActividad.reiniciarActividad();
-                vistaActividad.habilitarSiguiente(false);
-                vistaActividad.setLocationRelativeTo(null);
-                vistaActividad.setVisible(true);
+                 controladorColores.iniciarActividad();
             } else if (temaActual.equals("FAMILY")) {
                 controladorFamilia.iniciarAct();
             }
@@ -250,6 +247,24 @@ public class ControladorSistema implements ActionListener {
                 } else if (pagina.getTitulo().equals("Extended Family")) {
                     imagen = "/images/familia2.png";
                 }
+            }
+            if (temaActual.equals("FOOD")) {
+                if (pagina.getTitulo().equals("Types of Food")) {
+                    imagen = "/images/Comida1.png";
+                } else if (pagina.getTitulo().equals("Costa Rican Food")) {
+                    imagen = "/images/Comida2.png";
+                }
+                if (pagina.getTitulo().equals("Gallo Pinto")) {
+                    imagen = "/images/GalloPinto.png";
+                } else if (pagina.getTitulo().equals("Olla de Carne")) {
+                    imagen = "/images/OllaCarne.png";
+                }
+                if (pagina.getTitulo().equals("Casado")) {
+                    imagen = "/images/Casado.png";
+                } else if (pagina.getTitulo().equals("Sopa Negra")) {
+                    imagen = "/images/SopaNegra.png";
+                }
+
             }
 
             vistaLibro.mostrarPaginas(
@@ -356,10 +371,10 @@ public class ControladorSistema implements ActionListener {
                 "Olla de Carne",
                 4,
                 "Ingredients:"
-                + "\n1. Beef meat    "+ "    2. Sweet Corn    "+"    3. Garlic"
-                + "\n4. Sweet Potato    "+"    5. Cabbage    "+"    6. Sweet Pepper"
-                + "\n7. Potato    "+"    8. Squash    "+"    9. Celery"
-                + "\n10. Carrot    "+"    11. Coriander"
+                + "\n1. Beef meat    " + "    2. Sweet Corn    " + "    3. Garlic"
+                + "\n4. Sweet Potato    " + "    5. Cabbage    " + "    6. Sweet Pepper"
+                + "\n7. Potato    " + "    8. Squash    " + "    9. Celery"
+                + "\n10. Carrot    " + "    11. Coriander"
         ));
 
         modelo.agregarPagina(new PaginaInformativa(
@@ -367,20 +382,20 @@ public class ControladorSistema implements ActionListener {
                 "Casado",
                 5,
                 "Ingredients:"
-                + "\n1. Rice    "+ "    2. Beans"
-                + "\n3. Meat    "+"    4. Plantains"
-                + "\n5. Lettuce    "+"    6. Tomato"
-                + "\n7. Cucumber    "+"    8. Carrot"
+                + "\n1. Rice    " + "    2. Beans"
+                + "\n3. Meat    " + "    4. Plantains"
+                + "\n5. Lettuce    " + "    6. Tomato"
+                + "\n7. Cucumber    " + "    8. Carrot"
         ));
 
         modelo.agregarPagina(new PaginaInformativa(
                 "FOOD",
                 "Sopa Negra",
                 6,
-                 "Ingredients:"
-                + "\n1. Beans    "+ "    2. Eggs"
-                + "\n3. Onion    "+"    4. Sweet Pepper"
-                + "\n5. Coriander    "+"    6. Garlic"
+                "Ingredients:"
+                + "\n1. Beans    " + "    2. Eggs"
+                + "\n3. Onion    " + "    4. Sweet Pepper"
+                + "\n5. Coriander    " + "    6. Garlic"
         ));
 
         modelo.agregarPagina(new PaginaActividad(

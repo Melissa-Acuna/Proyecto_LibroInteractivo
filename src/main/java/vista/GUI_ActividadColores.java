@@ -50,6 +50,24 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
         btnAmarilloRojo.addActionListener(listener);
     }
 
+    public void bloquearActividad() {
+
+        btnRojoAmarillo.setEnabled(false);
+        btnAzulAmarillo.setEnabled(false);
+
+        btnAmarilloAzul.setEnabled(false);
+        btnAzulRojo.setEnabled(false);
+
+        btnRojoAzul.setEnabled(false);
+        btnAmarilloRojo.setEnabled(false);
+    }
+
+    public void actualizarTiempo(String txtTiempo) {
+        if (lblTimer != null) {
+            lblTimer.setText("Time: " + txtTiempo);
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -72,6 +90,7 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
         btnAzulRojo = new javax.swing.JButton();
         btnRojoAzul = new javax.swing.JButton();
         btnAmarilloRojo = new javax.swing.JButton();
+        lblTimer = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -130,6 +149,11 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
         btnAmarilloRojo.setText("Yellow + Red");
         pnlBack.add(btnAmarilloRojo, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 370, -1, -1));
 
+        lblTimer.setForeground(new java.awt.Color(153, 51, 0));
+        lblTimer.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTimer.setText("Timer");
+        pnlBack.add(lblTimer, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 40, 190, -1));
+
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         lblBackground.setMaximumSize(new java.awt.Dimension(553, 768));
         lblBackground.setMinimumSize(new java.awt.Dimension(553, 768));
@@ -181,6 +205,7 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
     private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel lblBackground;
+    private javax.swing.JLabel lblTimer;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 
@@ -204,7 +229,7 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
                 btnAmarilloRojo.setEnabled(false);
                 break;
         }
-        
+
     }
 
     //vuelve a activar los botones
@@ -218,10 +243,13 @@ public class GUI_ActividadColores extends javax.swing.JFrame {
 
         btnRojoAzul.setEnabled(true);
         btnAmarilloRojo.setEnabled(true);
+        
+        btnSiguiente.setEnabled(false);
     }
-    
+
     //activa o desactiva el boton siguiente
     public void habilitarSiguiente(boolean estado) {
         btnSiguiente.setEnabled(estado);
     }
+
 }
