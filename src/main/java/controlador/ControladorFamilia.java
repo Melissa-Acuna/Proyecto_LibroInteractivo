@@ -29,11 +29,14 @@ public class ControladorFamilia implements ActionListener {
     private GUI_Resultados resultados;
 
     private int preguntasTotales = 5;
+    private int limiteTiempo = 60;
 
     private BancoPreguntasFamilia banco;
     private PreguntaFamilia[] preguntasAct;
     private boolean[] respuestas;
+    private boolean[] buenasRespuestas;
 
+    private TemporizadorActividad temporizador;
     private int indiceActual = 0;
     private int correctas = 0;
     private int incorrectas = 0;
@@ -53,6 +56,8 @@ public class ControladorFamilia implements ActionListener {
 
         this.preguntasAct = new PreguntaFamilia[preguntasTotales];
         this.respuestas = new boolean[preguntasTotales];
+        this.buenasRespuestas = new boolean[preguntasTotales];
+        this.temporizador = new TemporizadorActividad(limiteTiempo);
 
         this.actFamilia.addButtonListener(this);
         this.resultados.addButtonListener(this);
@@ -86,9 +91,25 @@ public class ControladorFamilia implements ActionListener {
         reiniciarPreg();
         cargarPreg();
         actualizarVista();
+        iniciarTempo();
 
         actFamilia.setLocationRelativeTo(null);
         actFamilia.setVisible(true);
+    }
+    
+    public void iniciarTempo() {
+        temporizador.reiniciar(limiteTiempo);
+        actFamilia.actualizarTiempo(temporizador.formatear());
+
+        temporizador.iniciar(e -> {
+            actFamilia.actualizarTiempo(temporizador.formatear());
+
+            if (temporizador.getSegundosRestantes() <= 0) {
+                actFamilia.bloquearOps();
+                actFamilia.habilitarResultados(true);
+                JOptionPane.showMessageDialog(actFamilia, "Time is up! You can view your results.");
+            }
+        });
     }
 
     @Override
@@ -111,7 +132,7 @@ public class ControladorFamilia implements ActionListener {
                 break;
 
             case "RESPUESTA":
-                if (!respuestas[indiceActual]) {
+                if (!respuestas[indiceActual] && temporizador.getSegundosRestantes() > 0) {
                     procesarResp(obtenerTxtBtn(e));
                     respuestas[indiceActual] = true;
                     actFamilia.bloquearOps();
@@ -120,6 +141,8 @@ public class ControladorFamilia implements ActionListener {
                 break;
 
             case "RESULTADOS":
+                temporizador.detener();
+                recalcularNota();
                 resultados.mostrarResultados(correctas, incorrectas, preguntasTotales);
                 actFamilia.setVisible(false);
                 resultados.setLocationRelativeTo(null);
@@ -127,6 +150,7 @@ public class ControladorFamilia implements ActionListener {
                 break;
 
             case "REGRESAR_ACTIVIDAD":
+                temporizador.detener();
                 actFamilia.setVisible(false);
                 vistaLibro.setLocationRelativeTo(null);
                 vistaLibro.setVisible(true);
@@ -139,6 +163,7 @@ public class ControladorFamilia implements ActionListener {
                 break;
 
             case "VOLVER AL MENU":
+                temporizador.detener();
                 actFamilia.setVisible(false);
                 resultados.setVisible(false);
                 vistaMenu.setLocationRelativeTo(null);
@@ -146,6 +171,7 @@ public class ControladorFamilia implements ActionListener {
                 break;
 
             case "SALIR":
+                temporizador.detener();
                 System.exit(0);
                 break;
         }
@@ -155,7 +181,14 @@ public class ControladorFamilia implements ActionListener {
         PreguntaFamilia pr = preguntasAct[indiceActual];
 
         if (pr != null) {
-            actFamilia.mostrarPreg(indiceActual, preguntasTotales, pr.getEnunciado(), pr.getImagen(), pr.getOpciones(), respuestas[indiceActual]);
+            actFamilia.mostrarPreg(
+                    indiceActual,
+                    preguntasTotales,
+                    pr.getEnunciado(),
+                    pr.getImagen(),
+                    pr.getOpciones(),
+                    respuestas[indiceActual] || temporizador.getSegundosRestantes() <= 0
+            );
         }
     }
 
@@ -164,9 +197,11 @@ public class ControladorFamilia implements ActionListener {
 
         if (pr != null && choseOp != null) {
             if (pr.verificarRespuesta(choseOp)) {
+                buenasRespuestas [indiceActual]= true;
                 correctas++;
                 JOptionPane.showMessageDialog(actFamilia, "Correct!");
             } else {
+                buenasRespuestas [indiceActual]= false;
                 incorrectas++;
                 JOptionPane.showMessageDialog(actFamilia, "Wrong Answer.");
             }
@@ -179,11 +214,25 @@ public class ControladorFamilia implements ActionListener {
         }
         return e.getActionCommand();
     }
+    
+    public void recalcularNota () {
+        correctas = 0;
+        incorrectas = 0;
+
+        for (int i = 0; i < preguntasTotales; i++) {
+            if (respuestas[i]) {
+                if (buenasRespuestas[i]) {
+                    correctas++;
+                } else {
+                    incorrectas++;
+                }
+            }
+        }
+    }
 
     public void verificarAct() {
         int hechas = 0;
-        correctas = 0;
-        incorrectas = 0;
+        recalcularNota();
 
         for (int i = 0; i < preguntasTotales; i++) {
             if (respuestas[i]) {
@@ -200,6 +249,7 @@ public class ControladorFamilia implements ActionListener {
         incorrectas = 0;
         for (int i = 0; i < preguntasTotales; i++) {
             respuestas[i] = false;
+            buenasRespuestas[i] = false;
         }
         actFamilia.habilitarResultados(false);
     }

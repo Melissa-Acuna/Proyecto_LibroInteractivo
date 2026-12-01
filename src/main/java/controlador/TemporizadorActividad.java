@@ -56,4 +56,10 @@ public class TemporizadorActividad {
     public int getSegundosRestantes() {
         return segundosRestantes;
     }
+    
+    public String formatear() {
+        int minutos = segundosRestantes / 60;
+        int segundos = segundosRestantes % 60;
+        return String.format("%02d:%02d", minutos, segundos);
+    }
 }

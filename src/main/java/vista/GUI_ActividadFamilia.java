@@ -42,7 +42,7 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     }
 
     public void mostrarPreg(int indice, int totalPreg, String pregunta, String imagen, String[] opciones, boolean respondida) {
-        lblProgreso.setText("Question " + indice + " of " + totalPreg);
+        lblProgreso.setText("Question " + (indice + 1) + " of " + totalPreg);
         lblPregunta.setText(pregunta);
 
         if (imagen != null && !imagen.isEmpty()) {
@@ -128,6 +128,12 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     public void habilitarResultados (boolean estado) {
         btnSiguiente.setEnabled(estado);
     }
+    
+    public void actualizarTiempo(String txtTiempo) {
+        if (lblTimer != null) {
+            lblTimer.setText("Time: " + txtTiempo);
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -150,6 +156,7 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
         btnOpcion1 = new javax.swing.JButton();
         btnPreguntaSiguiente = new javax.swing.JButton();
         btnPreguntaAnterior = new javax.swing.JButton();
+        lblTimer = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -202,6 +209,11 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
         btnPreguntaAnterior.setText("<-");
         pnlBack.add(btnPreguntaAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 400, -1, -1));
 
+        lblTimer.setForeground(new java.awt.Color(153, 51, 0));
+        lblTimer.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTimer.setText("Timer");
+        pnlBack.add(lblTimer, new org.netbeans.lib.awtextra.AbsoluteConstraints(168, 100, 190, -1));
+
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background2.png"))); // NOI18N
         pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
@@ -244,6 +256,7 @@ public class GUI_ActividadFamilia extends javax.swing.JFrame {
     private javax.swing.JLabel lblImagen;
     private javax.swing.JLabel lblPregunta;
     private javax.swing.JLabel lblProgreso;
+    private javax.swing.JLabel lblTimer;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 }
