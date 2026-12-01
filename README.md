@@ -5,5 +5,6 @@ Para poder hacer uso y ejecución de este proyecto, se debe de descargar el arch
 Una vez presionado el botón de ejecución, verán una breve ventana de carga y en un par de segundos se desplegará en pantalla la portada del proyecto.
 
 La estructura general del proyecto consiste en los paquetes modelo, vista, controlador, en el cual el paquete controlador cuenta con las clases ControladorColores, ControladorFamilia, ControladorComida, ControladorSistema y TemporizadorActividad. el paquete modelo cuenta con las clases BancoPreguntasFamilia, Libro, La clase Padre Pagina y sus hijas PaginaActividad y PaginaInformativa y otra clase Padre llamada PreguntaFamilia y su clase hija PreguntaIdentificacion. En el paquete main se encuentra la clase principal y el en paquete vista, se encuentra las Vistas o GUIs necesarias para mostrar el proyecto, la información de cada tema, sus actividades y resultados.
-
+Los enlaces a los documentos del Manual de usuario y la documentacion tecnica son: https://docs.google.com/document/d/1M2De37n71tOFVyHhK0QfEUsGhM9717Y5ECaPpJaw2Ic/edit?usp=sharing
+https://docs.google.com/document/d/1z0xT8cMRUvkg23Rv-Kd3UrnvE1B0rzmL/edit?usp=sharing&ouid=118389230023570785096&rtpof=true&sd=true
 
