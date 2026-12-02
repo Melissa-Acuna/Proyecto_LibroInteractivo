@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import modelo.BancoPreguntasComida;
 import modelo.BancoPreguntasFamilia;
 import modelo.Libro;
 import modelo.Pagina;
@@ -16,6 +17,7 @@ import vista.GUI_Menu;
 import vista.GUI_Resultados;
 import modelo.PaginaInformativa;
 import modelo.PaginaActividad;
+import vista.GUI_ActividadComida;
 import vista.GUI_ActividadFamilia;
 import vista.GUI_InfoLibro;
 import vista.GUI_Portada;
@@ -33,7 +35,9 @@ public class ControladorSistema implements ActionListener {
     private Libro modelo;
     private ControladorColores controladorColores;
     private ControladorFamilia controladorFamilia;
+    private ControladorComida controladorComida;
     private BancoPreguntasFamilia banco;
+    private BancoPreguntasComida bancoComida;
 
     // Vistas
     private GUI_Menu vista;
@@ -42,6 +46,7 @@ public class ControladorSistema implements ActionListener {
     private GUI_ActividadColores vistaActividad;
     private GUI_Resultados vistaResultados;
     private GUI_ActividadFamilia vistaActFamilia;
+    private GUI_ActividadComida vistaActComida;
 
     public ControladorSistema() {
 
@@ -50,8 +55,10 @@ public class ControladorSistema implements ActionListener {
         portada = new GUI_Portada();
         vistaLibro = new GUI_InfoLibro();
         banco = new BancoPreguntasFamilia();
+        bancoComida = new BancoPreguntasComida();
         vistaActividad = new GUI_ActividadColores();
         vistaActFamilia = new GUI_ActividadFamilia();
+        vistaActComida = new GUI_ActividadComida();
         vistaResultados = new GUI_Resultados();
 
         indiceTemas = new ArrayList<>();
@@ -82,6 +89,13 @@ public class ControladorSistema implements ActionListener {
                 vistaActFamilia,
                 vistaResultados,
                 banco
+        );
+        controladorComida = new ControladorComida(
+                vista,
+                vistaLibro,
+                vistaActComida,
+                vistaResultados,
+                bancoComida
         );
     }
 
@@ -182,9 +196,14 @@ public class ControladorSistema implements ActionListener {
         if (pagina instanceof PaginaActividad) {
             vistaLibro.setVisible(false);
             if (temaActual.equals("COLORS")) {
-                 controladorColores.iniciarActividad();
+                vistaResultados.addButtonListener(controladorColores);
+                controladorColores.iniciarActividad();
             } else if (temaActual.equals("FAMILY")) {
+                vistaResultados.addButtonListener(controladorFamilia);
                 controladorFamilia.iniciarAct();
+            } else if (temaActual.equals("FOOD")) {
+                vistaResultados.addButtonListener(controladorComida);
+                controladorComida.iniciarAct();
             }
         } else {
             avanzar();
